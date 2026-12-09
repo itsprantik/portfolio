@@ -8,6 +8,14 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: "Vexauriq Sans";
+  src: url("/fonts/VexauriqSans-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 @theme {
   --color-void: #0a0a0b;
   --color-paper: #ece9e3;
@@ -15,7 +23,7 @@
   --color-ember: #ff4a1c;
 
   --font-display: "Vexauriq Geometric", system-ui, sans-serif;
-  --font-sans: "Instrument Sans", system-ui, sans-serif;
+  --font-sans: "Vexauriq Sans", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 
@@ -43,5 +51,35 @@
   *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+@theme {
+  --animate-rise: rise 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+/* spotlight used by the Experiments section */
+.spot {
+  -webkit-mask-image: radial-gradient(circle 260px at var(--x, -999px) var(--y, -999px), #000 0%, rgba(0, 0, 0, 0.55) 50%, transparent 100%);
+  mask-image: radial-gradient(circle 260px at var(--x, -999px) var(--y, -999px), #000 0%, rgba(0, 0, 0, 0.55) 50%, transparent 100%);
+}
+.spot-glow {
+  background: radial-gradient(circle 340px at var(--x, -999px) var(--y, -999px), rgba(255, 74, 28, 0.13), transparent 70%);
+}
+/* no mouse (phones): show everything lit */
+@media (hover: none) {
+  .spot {
+    -webkit-mask-image: none;
+    mask-image: none;
   }
 }
