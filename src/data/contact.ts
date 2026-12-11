@@ -3,7 +3,8 @@ export const contact = {
   email: '', // e.g. 'you@example.com'
   links: [
     { label: 'GitHub', href: 'https://github.com/itsprantik' },
-    { label: 'Instagram', href: '' },
+    { label: 'Instagram', href: 'https://www.instagram.com/__unknowndev' },
     { label: 'LinkedIn', href: '' },
+
   ],
 }
