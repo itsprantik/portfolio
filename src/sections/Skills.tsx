@@ -1,31 +1,69 @@
+import { useState } from 'react'
 import { skills } from '../data/skills'
 
 export default function Skills() {
-  return (
-    <section
-      id="skills"
-      className="relative z-10 -mt-10 rounded-t-[2.5rem] bg-paper px-5 pt-24 pb-32 text-ink md:-mt-14 md:rounded-t-[4rem] md:px-10 md:pt-36 md:pb-44"
-    >
-      <p className="font-mono text-[11px] tracking-[0.25em] uppercase">
-        <span className="text-ember">04</span> / Skills &amp; technologies
-      </p>
+  const [open, setOpen] = useState(0)
 
-      <div className="mt-16 md:mt-24">
-        {skills.map((g) => (
-          <div key={g.label} className="grid gap-4 border-t border-ink/20 py-8 md:grid-cols-12 md:py-10">
-            <p className="font-mono text-[11px] tracking-[0.2em] uppercase md:col-span-3">{g.label}</p>
-            <p className="font-display text-[8vw] leading-[1.05] md:col-span-9 md:text-[4.6vw]">
-              {g.items.map((t, i) => (
-                <span key={t}>
-                  <span className="transition-colors hover:text-ember">{t}</span>
-                  {i < g.items.length - 1 && <span className="text-ink/25"> / </span>}
+  return (
+    <section id="skills" className="relative z-10 bg-paper px-6 py-24 text-ink md:px-14 md:py-32">
+      <div className="mx-auto mb-14 max-w-2xl text-center">
+        <p className="mb-4 font-mono text-[11px] uppercase tracking-widest text-black/50">Skills</p>
+        <h2 className="font-display text-[clamp(2.2rem,6vw,5rem)] leading-[0.95] tracking-tight text-balance">
+          What I build with
+        </h2>
+      </div>
+
+      <div className="mx-auto flex max-w-4xl flex-col gap-3.5">
+        {skills.map((g, i) => {
+          const on = open === i
+          return (
+            <div
+              key={g.title}
+              className={`rounded-3xl border px-6 py-4 transition-all duration-300 ${
+                on
+                  ? 'scale-[1.01] border-ink bg-ink text-white shadow-xl'
+                  : 'border-black/20 bg-white hover:border-black'
+              }`}
+            >
+              <button
+                type="button"
+                aria-expanded={on}
+                onClick={() => setOpen(on ? -1 : i)}
+                className="flex w-full items-center justify-between text-left"
+              >
+                <span
+                  className={`grid h-8 w-8 place-items-center rounded-full border font-mono text-xs ${
+                    on ? 'border-white/30 text-white/70' : 'border-black/20 text-black/70'
+                  }`}
+                >
+                  {i + 1}
                 </span>
-              ))}
-            </p>
-          </div>
-        ))}
-        <div className="border-t border-ink/20" />
+                <span className="font-mono text-xs font-bold uppercase tracking-widest md:text-sm">{g.title}</span>
+                <span
+                  className={`grid h-8 w-8 place-items-center rounded-full border transition-transform duration-300 ${
+                    on ? 'rotate-90 border-white/30' : 'border-black/20'
+                  }`}
+                >
+                  <svg className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                    <path d="M9 5l7 7-7 7" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </span>
+              </button>
+
+              <div className={`grid transition-all duration-300 ${on ? 'mt-4 grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}>
+                <div className="overflow-hidden">
+                  <p className={`mb-4 max-w-2xl font-sans text-sm leading-relaxed ${on ? 'text-white/70' : 'text-black/60'}`}>
+                    {g.note}
+                  </p>
+                  <div className="border-t border-white/15 pt-3 font-mono text-[11px] uppercase tracking-wider text-white/50">
+                    {g.items.join(' · ')}
+                  </div>
+                </div>
+              </div>
+            </div>
+          )
+        })}
       </div>
     </section>
   )
-}   
+}

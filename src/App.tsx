@@ -1,9 +1,10 @@
 import Nav from './components/Nav'
 import Hero from './sections/Hero'
-import About from './sections/About'
+import AboutReveal from './sections/AboutReveal'
 import Work from './sections/Work'
 import Experiments from './sections/Experiments'
 import Skills from './sections/Skills'
+import Contact from './sections/Contact'
 
 export default function App() {
   return (
@@ -11,10 +12,11 @@ export default function App() {
       <Nav />
       <main>
         <Hero />
-        <About />
+        <AboutReveal />
         <Work />
         <Experiments />
         <Skills />
+        <Contact />
       </main>
     </>
   )

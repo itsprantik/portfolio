@@ -3,9 +3,9 @@ import { useEffect, useMemo, useRef, useState, type RefObject } from 'react'
 import * as THREE from 'three'
 import type { Project } from '../types/project'
 
-const CARD_W = 4
+const CARD_W = 4.4
 const CARD_H = 2.5
-const PITCH = CARD_W + 1.1 // distance between card centres
+const PITCH = CARD_W + 0.5 // distance between card centres (small gap, like the reference)
 
 const vertexShader = /* glsl */ `
   uniform float uCurve;
@@ -22,7 +22,7 @@ const vertexShader = /* glsl */ `
     wp.z += (cos(th) - 1.0) / c;
     wp.x = sin(th) / c;
     // ribbon warp: outer edges lift and the top/bottom edge waves
-    wp.y += (uv.x - 0.5) * th * 0.9 + sin((uv.x - 0.5) * 6.2832) * 0.08 * abs(th);
+    wp.y += (uv.x - 0.5) * th * 1.1 + sin((uv.x - 0.5) * 6.2832) * 0.12 * abs(th);
     gl_Position = projectionMatrix * viewMatrix * wp;
   }
 `
@@ -34,9 +34,11 @@ const fragmentShader = /* glsl */ `
   varying float vTheta;
 
   void main() {
-    vec3 col = texture2D(uTex, vUv).rgb;
-    float shade = mix(0.35, 1.0, cos(vTheta)); // darker as the card turns away
-    gl_FragColor = vec4(col * shade * (0.9 + 0.1 * uActive), 1.0);
+    // the card is wider than the poster, so crop a little off the top and bottom
+    vec2 uv = vec2(vUv.x, 0.5 + (vUv.y - 0.5) * 0.91);
+    vec3 col = texture2D(uTex, uv).rgb;
+    float shade = mix(0.4, 1.0, cos(vTheta)); // darker as the card turns away
+    gl_FragColor = vec4(col * shade * (0.92 + 0.08 * uActive), 1.0);
   }
 `
 
