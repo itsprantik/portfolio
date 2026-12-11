@@ -1,17 +1,21 @@
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
-import { useEffect, useMemo, useRef, type RefObject } from 'react'
+import { useEffect, useMemo, useRef, useState, type RefObject } from 'react'
 import * as THREE from 'three'
 import gsap from 'gsap'
-import { makeBustGeometry } from '../lib/bustPoints'
+import { makeBustGeometry, makeMapGeometry } from '../lib/bustPoints'
+
+const MAP_URL = '/images/avatar-map.png'
 
 const vertexShader = /* glsl */ `
   uniform float uTime;
   uniform float uIntro;
   uniform float uReveal;
   uniform float uSize;
+  uniform float uMapped;
   attribute vec3 aNormal;
   attribute vec3 aRand;
   attribute float aSeed;
+  attribute float aLuma;
   varying float vLight;
   varying float vShade;
 
@@ -31,9 +35,13 @@ const vertexShader = /* glsl */ `
     float diff = max(dot(n, L), 0.0);
     float rim = pow(1.0 - clamp(n.z, 0.0, 1.0), 2.5);
     float facing = smoothstep(-0.25, 0.35, n.z);
-    vLight = (diff * 0.85 + rim * 0.7) * mix(0.3, 1.0, facing);
+    float bust = (diff * 0.85 + rim * 0.7) * mix(0.3, 1.0, facing);
+    // picture mode: brightness comes from the picture, the shape only adds gentle shading
+    float mapped = clamp(aLuma * 1.15, 0.0, 1.0) * (0.7 + 0.3 * diff) + rim * 0.08;
+    vLight = mix(bust, mapped, uMapped);
 
-    vShade = smoothstep(-1.15, -0.6, p.y); // fade into black at the base
+    float fade = smoothstep(-1.15, -0.6, p.y); // fade into black at the base (bust only)
+    vShade = mix(fade, 1.0, uMapped);
 
     float s = mix(2.4, 11.0, uReveal) * uSize; // dots grow into a solid surface
     gl_PointSize = s * (3.6 / -mv.z);
@@ -67,27 +75,68 @@ const fragmentShader = /* glsl */ `
 
 type Reveal = { v: number }
 
-type SceneProps = { reveal: RefObject<Reveal>; revealed: boolean; still: boolean; count: number }
+type SceneProps = {
+  reveal: RefObject<Reveal>
+  revealed: boolean
+  still: boolean
+  count: number
+  onReady: () => void
+}
 
-function Bust({ reveal, revealed, still, count }: SceneProps) {
+function Bust({ reveal, revealed, still, count, onReady }: SceneProps) {
   const group = useRef<THREE.Group>(null)
   const mat = useRef<THREE.ShaderMaterial>(null)
   const intro = useRef({ v: still ? 1 : 0 })
   const mouse = useRef({ x: 0, y: 0 })
   const { size, camera, gl, invalidate } = useThree()
 
-  const geometry = useMemo(() => makeBustGeometry(count), [count])
+  // undefined = still loading the picture, null = it failed (fall back to the old bust)
+  const [map, setMap] = useState<ImageData | null | undefined>(undefined)
+
+  useEffect(() => {
+    let off = false
+    const img = new Image()
+    img.onload = () => {
+      if (off) return
+      const c = document.createElement('canvas')
+      c.width = img.width
+      c.height = img.height
+      const ctx = c.getContext('2d', { willReadFrequently: true })
+      if (!ctx) return setMap(null)
+      ctx.drawImage(img, 0, 0)
+      setMap(ctx.getImageData(0, 0, c.width, c.height))
+    }
+    img.onerror = () => !off && setMap(null)
+    img.src = MAP_URL
+    return () => {
+      off = true
+    }
+  }, [])
+
+  const geometry = useMemo(() => {
+    if (map === undefined) return null
+    return map ? makeMapGeometry(map, count) : makeBustGeometry(count)
+  }, [map, count])
+
   const uniforms = useMemo(
     () => ({
       uTime: { value: 0 },
       uIntro: { value: 0 },
       uReveal: { value: 0 },
       uSize: { value: 1 },
+      uMapped: { value: 0 },
     }),
     [],
   )
 
-  useEffect(() => () => geometry.dispose(), [geometry])
+  useEffect(() => () => geometry?.dispose(), [geometry])
+
+  // tell the page the dots exist (hides the loading cover) and draw a frame in still mode
+  useEffect(() => {
+    if (!geometry) return
+    onReady()
+    invalidate()
+  }, [geometry, onReady, invalidate])
 
   useEffect(() => {
     const move = (e: PointerEvent) => {
@@ -106,7 +155,7 @@ function Bust({ reveal, revealed, still, count }: SceneProps) {
     }
   }, [still])
 
-  // on tall (phone) screens, move the camera back so more of the bust fits
+  // on tall (phone) screens, move the camera back so more of the figure fits
   useEffect(() => {
     const a = size.width / size.height
     camera.position.z = a < 1 ? 3.6 + (1 - a) * 3.5 : 3.6
@@ -124,6 +173,7 @@ function Bust({ reveal, revealed, still, count }: SceneProps) {
       u.uTime.value = state.clock.elapsedTime
       u.uIntro.value = intro.current.v
       u.uReveal.value = reveal.current.v
+      u.uMapped.value = map ? 1 : 0
       u.uSize.value = ((size.height * gl.getPixelRatio()) / 900) * Math.sqrt(18000 / count)
     }
     const g = group.current
@@ -132,6 +182,8 @@ function Bust({ reveal, revealed, still, count }: SceneProps) {
     g.rotation.y += (mouse.current.x * 0.35 - g.rotation.y) * k
     g.rotation.x += (mouse.current.y * 0.12 - g.rotation.x) * k
   })
+
+  if (!geometry) return null
 
   return (
     <group ref={group} position={[0, -0.15, 0]}>
@@ -164,9 +216,8 @@ export default function ParticleBust({ reveal, revealed, paused, still, onReady 
       camera={{ position: [0, 0, 3.6], fov: 35 }}
       frameloop={paused ? 'never' : still ? 'demand' : 'always'}
       gl={{ alpha: true, antialias: false, powerPreference: 'high-performance' }}
-      onCreated={onReady}
     >
-      <Bust reveal={reveal} revealed={revealed} still={still} count={count} />
+      <Bust reveal={reveal} revealed={revealed} still={still} count={count} onReady={onReady} />
     </Canvas>
   )
 }
