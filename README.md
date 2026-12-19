@@ -1,32 +1,84 @@
-# React + TypeScript + Vite
+# Personel Portfolia
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+I here built my personel portfolio showcasing my works , and all the things which I do and have interest
 
-Currently, two official plugins are available:
+**Portfolio** https://portfolio-iota-ivory-72.vercel.app/  
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Who Am I?
 
-## React Compiler
+I'm a student,Prantik - a Developer and Builder who dosent use AI.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+I make interactive 3d websites like this portfolio in React , TypeScripts. 
+On the process of making A custom linux Based OS made for coders and developers and work on robotics project
 
-## Expanding the Oxlint configuration
+This portfolio brings together selected projects, side experiments, technical interests, and the technologies I work with.
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+Rather than being just a collection of projects, it's a visual representation of what I build and explore.
+
+## THIS CAN BE USED BY ANYONE FOR THEIR FIRST PORTFOLIO 
+
+
+You are welcome to use this repository as your own first personal portfolio.
+
+You can:
+- Clone this repository.
+- Customize the design, content, colours, animations and components.
+- Replace the projects, images, text and personal information with your own.
+- Deploy your customized version as your personal portfolio.
+
+**Attribution is required.**
+
+If you use this repository, you must:
+- Give credit to **Prantik**, the original creator.
+- Include a visible credit or attribution link to the original repository: https://github.com/itsprantik/portfolio
+- Retain the original attribution in your project's README.
+
+You are free to make it your own, but please don't claim the original design and codebase as entirely your own work.
+
+### How to make it your own 
+**Clone the repository**
+
+```bash
+git clone https://github.com/itsprantik/portfolio.git
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+**Install dependencies**
+
+```bash
+npm install
+```
+
+**Edit all the File in data folder**
+**Add you profile mapping for the dots to show up**
+ like the one in the pic present in ![screenshot](public//images//avatar-map.png)
+
+**Start the development server**
+
+```bash
+npm run dev
+```
+
+
+
+**Build on it. Customize it. Just give credit where it's due.**
+
+© 2026 Prantik
+
+## Visual of the portfolio
+
+- **the hero section** - Reveals your pic as you scrool down 
+- **The About Reveal** - A nice visual to reveal about me.
+- **Skills and projects** - A nice visual which chnage according to the device so the ui dosent breaks
+- **3D & WebGL Experiences** — Interactive visual using webgl, ogl and three js etc
+
+## Projects I gave 
+
+The projects are clearly visible in my portfolio and and you are free to see it here in github
+
+# prerequisites
+**the portfolio is deployed from Vercel(TM)**
+**NO copyright can be clamed because these font are created by me using ADOBE(C) Illustrator and they are free to use by anyone.
+
+Thanks for seeing.
+Made by[@itsprantik](https://github.com/itsprantik) as a fun project for me 
