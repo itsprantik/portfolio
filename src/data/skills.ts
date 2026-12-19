@@ -21,8 +21,8 @@ export const skills: SkillGroup[] = [
     items: ['Node.js', 'Java (Swing)', 'Web OS architecture'],
   },
   {
-    title: 'AI & hardware',
-    note: 'Offline AI in NEURON and the ESP32 wind tunnel.',
-    items: ['llama.cpp (offline AI)', 'ESP32'],
+    title: 'Robotics',
+    note: 'ESP32 wind tunnel.',
+    items: ['Arduino', 'ESP32'],
   },
 ]

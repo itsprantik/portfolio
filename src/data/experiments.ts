@@ -22,4 +22,9 @@ export const experiments: Experiment[] = [
     tech: 'Mobile',
     status: 'In progress',
   },
+  {
+    name: 'KART CHAOS',
+    blurb: 'A shopping cart game in a mall, under progress.',
+    tech: 'Type script',
+  },
 ]

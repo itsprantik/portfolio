@@ -6,7 +6,7 @@ export const projects: Project[] = [
     title: 'NEURON',
     tagline: 'Offline AI that builds mini web projects',
     description:
-      'An offline AI exhibition project that generates HTML, CSS and JavaScript mini-projects using a locally running language model.',
+      'An offline AI project that generates HTML, CSS and JavaScript mini-projects using a locally running language model.',
     tech: ['React', 'TypeScript', 'Vite', 'llama.cpp'],
     links: [],
     accent: '#3be0ff',
@@ -18,7 +18,7 @@ export const projects: Project[] = [
     title: 'CODES OS',
     tagline: 'An experimental Arch-based operating system',
     description:
-      'An experimental operating system project based on Arch Linux, with a custom desktop shell and developer-focused vision.',
+      'An experimental operating system project based on Arch Linux, with a custom desktop shell and developer-focused vision which will be able to run windows packages and macOS packages natively.',
     tech: ['Arch Linux', 'Custom desktop shell'],
     links: [],
     accent: '#1793d1',
@@ -26,8 +26,8 @@ export const projects: Project[] = [
     image: '/images/projects/codes-os.png',
   },
   {
-    id: 'active-aero',
-    title: 'ACTIVE AERO',
+    id: 'Wind Tunnel',
+    title: 'Wind Tunnel',
     tagline: 'Interactive wind tunnel and aerodynamics',
     description:
       'An interactive automotive aerodynamics and wind tunnel project involving 3D vehicle models, airflow visualization and ESP32 hardware integration.',
@@ -42,8 +42,8 @@ export const projects: Project[] = [
     title: 'Prism Frames',
     tagline: '3D vehicle figures, posters and frames',
     description:
-      'A sub-company of VEXAURIQ that makes 3D vehicle figures, posters and frames.',
-    tech: ['3D figures', 'Posters', 'Frames'],
+      'A sub-company of VEXAURIQ that makes 3D vehicle figures, posters and frames made by me for my freinds for free .',
+    tech: ['3D figures', 'Posters', 'Frames','Node.js','HTML5'],
     links: [],
     accent: '#2d8c8b',
     kind: 'prism',
@@ -54,8 +54,8 @@ export const projects: Project[] = [
     title: 'VEXAURIQ',
     tagline: 'One vision. Many possibilities.',
     description:
-      'The parent company website for VEXAURIQ, built with Node.js. The home page is built; more pages are still to come.',
-    tech: ['Node.js', 'Express', 'EJS'],
+      'The parent company website for VEXAURIQ, built with Node.js. The home page is built; more pages are still to come made by me for my freinds for free.',
+    tech: ['Node.js', 'Nothing more'],
     links: [],
     accent: '#8a8a8a',
     kind: 'vexauriq',
