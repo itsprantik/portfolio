@@ -78,7 +78,7 @@ The projects are clearly visible in my portfolio and and you are free to see it 
 
 # prerequisites
 **the portfolio is deployed from Vercel(TM)**
-**NO copyright can be clamed because these font are created by me using ADOBE(C) Illustrator and they are free to use by anyone.
+**NO copyright can be clamed because these font are created by me using ADOBE(C) Illustrator and they are free to use by anyone.**
 
 Thanks for seeing.
 Made by[@itsprantik](https://github.com/itsprantik) as a fun project for me 
