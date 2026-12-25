@@ -4,9 +4,9 @@ export const projects: Project[] = [
   {
     id: 'neuron',
     title: 'NEURON',
-    tagline: 'Offline AI that builds mini web projects',
+    tagline: 'Web page to show working of AI',
     description:
-      'An offline AI project that generates HTML, CSS and JavaScript mini-projects using a locally running language model.',
+      'A working page to show AI training and also can be linked with local llm.',
     tech: ['React', 'TypeScript', 'Vite', 'llama.cpp'],
     links: [],
     accent: '#3be0ff',
@@ -16,9 +16,9 @@ export const projects: Project[] = [
   {
     id: 'codes-os',
     title: 'CODES OS',
-    tagline: 'An experimental Arch-based operating system',
+    tagline: 'An experimental Arch-based operating system ',
     description:
-      'An experimental operating system project based on Arch Linux, with a custom desktop shell and developer-focused vision which will be able to run windows packages and macOS packages natively.',
+      'An experimental operating system project based on Arch Linux, with a custom desktop shell and developer-focused vision which will be able to run windows packages and macOS packages natively. still under progress',
     tech: ['Arch Linux', 'Custom desktop shell'],
     links: [],
     accent: '#1793d1',
@@ -69,7 +69,7 @@ export const projects: Project[] = [
     description:
       'A custom web OS with draggable windows, a dock, a menu bar and apps such as Finder, Settings, Terminal and a music player.',
     tech: ['React', 'TypeScript', 'Vite', 'Zustand', 'Tailwind', 'Electron'],
-    links: [{ label: 'GitHub', href: 'https://github.com/itsprantik/MacOS' }],
+    links: [{ label: 'GitHub', href: 'https://github.com/itsprantik/MacOS' }{ label: 'website', herf: "macosproject.vercel.app"}],
     accent: '#5b3b8c',
     kind: 'webos',
     status: 'In progress',
