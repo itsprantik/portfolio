@@ -52,12 +52,12 @@ npm install
 **Add you profile mapping for the dots to show up**
  like the one in the pic present in ![screenshot](public//images//avatar-map.png)
 
-**Start the development server**
+**Test it and publish it**
 
 ```bash
 npm run dev
 ```
-
+publsh according to your wish
 
 
 **Build on it. Customize it. Just give credit where it's due.**
@@ -80,4 +80,4 @@ The projects are clearly visible in my portfolio and and you are free to see it 
 **NO copyright can be clamed because these font are created by me using ADOBE© Illustrator and they are free to use by anyone.**
 © 2026 Prantik
 Thanks for seeing.
-Made by[@itsprantik](https://github.com/itsprantik) as a fun project for me 
+Made by[@itsprantik](https://github.com/itsprantik) as a fun project for me s
