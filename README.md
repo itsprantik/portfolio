@@ -13,7 +13,6 @@ On the process of making A custom linux Based OS made for coders and developers 
 
 This portfolio brings together selected projects, side experiments, technical interests, and the technologies I work with.
 
-
 Rather than being just a collection of projects, it's a visual representation of what I build and explore.
 
 ## THIS CAN BE USED BY ANYONE FOR THEIR FIRST PORTFOLIO 
@@ -29,12 +28,12 @@ You can:
 
 **Attribution is required.**
 
-If you use this repository, you must:
-- Give credit to **Prantik**, the original creator.
-- Include a visible credit or attribution link to the original repository: https://github.com/itsprantik/portfolio
-- Retain the original attribution in your project's README.
+If you use this repository for your own portfolio, you must:
+- Give credit to me **Prantik**, the original creator.
+- Include the link to this original repository: https://github.com/itsprantik/portfolio
+- Dont change the readme or sell this as your own creation
 
-You are free to make it your own, but please don't claim the original design and codebase as entirely your own work.
+You are free to make it your own, but please don't claim the work as your own and dont sell it as your own work.
 
 ### How to make it your own 
 **Clone the repository**
@@ -78,7 +77,7 @@ The projects are clearly visible in my portfolio and and you are free to see it 
 
 # prerequisites
 **the portfolio is deployed from Vercel(TM)**
-**NO copyright can be clamed because these font are created by me using ADOBE(C) Illustrator and they are free to use by anyone.**
+**NO copyright can be clamed because these font are created by me using ADOBE© Illustrator and they are free to use by anyone.**
 © 2026 Prantik
 Thanks for seeing.
 Made by[@itsprantik](https://github.com/itsprantik) as a fun project for me 

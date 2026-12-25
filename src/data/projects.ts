@@ -69,10 +69,10 @@ export const projects: Project[] = [
     description:
       'A custom web OS with draggable windows, a dock, a menu bar and apps such as Finder, Settings, Terminal and a music player.',
     tech: ['React', 'TypeScript', 'Vite', 'Zustand', 'Tailwind', 'Electron'],
-    links: [{ label: 'GitHub', href: 'https://github.com/itsprantik/MacOS' }{ label: 'website', herf: "macosproject.vercel.app"}],
+    links: [{ label: 'GitHub', href: 'https://github.com/itsprantik/MacOS' },{ label: 'website', href: "macosproject.vercel.app"}],
     accent: '#5b3b8c',
     kind: 'webos',
-    status: 'In progress',
+    status: 'Completed',
     image: '/images/projects/web-os.png',
   },
 ]
